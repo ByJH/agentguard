@@ -1,0 +1,21 @@
+# AgentGuard policy rules. Edit this file to change what is blocked or allowed.
+# Restart the API process after editing. Patterns are matched case-insensitive.
+
+version: 1
+max_args_len: 2048
+
+block_patterns:
+  - pattern: '\b(curl|wget|nc|ncat|scp|ftp|powershell|Invoke-WebRequest)\b'
+    reason: network-exfil-tool
+  - pattern: '\b(base64|bash\s+-i|sh\s+-i|python\s+-c|perl\s+-e)\b'
+    reason: code-injection-or-reverse-shell
+  - pattern: 'https?://'
+    reason: url-in-args
+  - pattern: '(rm|del|format|mkfs)\s'
+    reason: destructive-fs
+
+allowlist:
+  - echo
+  - date
+  - ls
+  - pwd
