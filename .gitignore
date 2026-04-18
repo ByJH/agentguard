@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Docker
+*.log
+
+# Keep tmp-work tracked, ignore its contents
+tmp-work/*
+!tmp-work/.gitkeep
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Environment
+.env
+
+# OS
+Thumbs.db
+
+# Accidental files (common typos/command output saved as files)
+source
+sourc
+name
+name,
+sme,
+*.tmp
+*.bak
+*.swp
+*~
