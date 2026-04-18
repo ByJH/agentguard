@@ -1,0 +1,29 @@
+services:
+  agentguard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: agentguard:0.1.0
+    container_name: agentguard_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # :ro limits filesystem writes to the socket file, not the Docker API
+      # spoken over it. Whoever talks to the socket is root-equivalent on the
+      # host. See docs/THREAT_MODEL.md, elevation-of-privilege row.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./tmp-work:/app/tmp-work:ro
+    # Root-in-container is required for Docker socket access. The host-side risk
+    # is the socket mount above, not this line.
+    user: "0"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: "256m"
+    cpus: "0.50"
+    restart: unless-stopped
