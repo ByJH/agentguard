@@ -1,5 +1,7 @@
 # AgentGuard
 
+[![CI](https://github.com/ByJH/agentguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ByJH/agentguard/actions/workflows/ci.yml)
+
 Security middleware for AI agents. AgentGuard sits between an agent and its tool-execution layer, checks every command against a policy, and runs allowed commands inside a hardened Docker container. If an attacker hides instructions in a document the agent ingests, the malicious tool call is rejected or contained before it can touch the host.
 
 Targets OWASP LLM01 prompt injection. Python 3.11+, MIT licensed.
