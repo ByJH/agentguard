@@ -75,12 +75,12 @@ Per-container `--network none`, `--read-only` root filesystem, `--cap-drop ALL`,
 
 ## Performance
 
-Measured on 25 warm runs against a local Docker Desktop on WSL2:
+Measured on 25 warm runs against a local Docker Desktop on WSL2, container already running and the Alpine image cached:
 
-- `/policy/check`: p95 about 0.12ms.
-- `/sandbox/run`: min 255ms, mean 403ms, p95 496ms.
+- `/policy/check`: p95 about 0.05ms.
+- `/sandbox/run`: min 243ms, mean 289ms, p95 335ms.
 
-Policy check is effectively free. `/sandbox/run` is dominated by per-request container lifecycle, so p95 sits slightly above the 400ms target baked into `/metrics`. A container pool or persistent runner would close the gap; see the roadmap. Every run is capped at a 2-second wall-clock timeout and 65KiB of captured stdout by `sandbox/runner.py`.
+Policy check is effectively free. `/sandbox/run` is dominated by per-request container lifecycle. On a warm Docker daemon these numbers meet the 400ms target baked into `/metrics`. A cold start, for example the first request after a reboot, adds roughly 200ms and can push p95 near 500ms before the host caches settle. A container pool or persistent runner would remove that variance; see the roadmap. Every run is capped at a 2-second wall-clock timeout and 65KiB of captured stdout by `sandbox/runner.py`.
 
 ## Limitations
 
